@@ -4,6 +4,23 @@ spring:
   config:
     import: "optional:configserver:http://localhost:8071/"
 
+server:
+  port: 8070                                   # Must match defaultZone in all clients
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    registerWithEureka: false                  # Server must NOT register with itself
+    fetchRegistry: false                       # Server doesn't need to fetch registry
+    serviceUrl:
+      defaultZone: http://localhost:8070/eureka/
+  server:
+    enable-self-preservation: false            # Disable in dev to stop the warning
+    eviction-interval-timer-in-ms: 3000        # Evict dead instances every 3s (default is 60s)
+    renewal-percent-threshold: 0.49            # Lower threshold (default 0.85 triggers too easily)
+    wait-time-in-ms-when-sync-empty: 0         # Don't wait on startup if no peers
+
 management:
   endpoints:
     web:
